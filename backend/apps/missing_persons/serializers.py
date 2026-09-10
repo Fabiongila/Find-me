@@ -86,6 +86,7 @@ class MissingPersonListSerializer(serializers.ModelSerializer):
             "location",
             "share_count",
             "created_at",
+            "created_by",
         ]
 
     def get_primary_photo(self, obj):
@@ -113,7 +114,6 @@ class MissingPersonDetailSerializer(MissingPersonListSerializer):
             "located_at",
             "closed_at",
             "closing_message",
-            "created_by",
         ]
 
 

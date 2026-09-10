@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Find-Me",
+    "slug": "find-me-ao",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "findme",
+    "plugins": [
+      "expo-secure-store",
+      "expo-location",
+      "expo-font",
+      "@react-native-community/datetimepicker"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ao.findme.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Precisamos da câmara para fotografar a pessoa ao registar um caso.",
+        "NSPhotoLibraryUsageDescription": "Precisamos de acesso às fotos para anexar uma imagem ao caso.",
+        "NSLocationWhenInUseUsageDescription": "Precisamos da localização para registar onde a pessoa foi vista ou encontrada."
+      }
+    },
+    "android": {
+      "package": "ao.findme.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8F6",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

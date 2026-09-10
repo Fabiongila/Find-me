@@ -95,6 +95,7 @@ class FoundPersonListSerializer(serializers.ModelSerializer):
             "location",
             "share_count",
             "created_at",
+            "created_by",
         ]
 
     def get_primary_photo(self, obj):
@@ -123,7 +124,6 @@ class FoundPersonDetailSerializer(FoundPersonListSerializer):
             "reunited_at",
             "closed_at",
             "closing_message",
-            "created_by",
         ]
 
 
