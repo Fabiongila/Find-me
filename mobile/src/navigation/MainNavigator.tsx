@@ -1,6 +1,7 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React from "react";
 
+import { AdminScreen } from "../screens/admin/AdminScreen";
 import { CandidateCompareScreen } from "../screens/found/CandidateCompareScreen";
 import { CreateFoundScreen } from "../screens/found/CreateFoundScreen";
 import { FoundDetailsScreen } from "../screens/found/FoundDetailsScreen";
@@ -45,6 +46,7 @@ export function MainNavigator() {
       <Stack.Screen name="Report" component={ReportScreen} options={{ title: "Denunciar" }} />
       <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: "Definições" }} />
       <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="AdminPanel" component={AdminScreen} options={{ headerShown: false }} />
     </Stack.Navigator>
   );
 }

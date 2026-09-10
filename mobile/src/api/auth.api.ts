@@ -7,6 +7,8 @@ export interface RegisterInput {
   first_name?: string;
   last_name?: string;
   phone_number?: string;
+  province?: string;
+  municipality?: string;
 }
 
 export const authApi = {

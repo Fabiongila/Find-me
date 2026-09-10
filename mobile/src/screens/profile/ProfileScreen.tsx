@@ -97,6 +97,14 @@ export function ProfileScreen({ navigation }: Props) {
           <MaterialIcons name="chevron-right" size={20} color={theme.colors.onSurfaceVariant} />
         </Pressable>
 
+        {user?.is_staff ? (
+          <Pressable style={styles.settingsRow} onPress={() => navigation.navigate("AdminPanel")}>
+            <MaterialIcons name="admin-panel-settings" size={20} color={theme.colors.primary} />
+            <Text style={styles.settingsText}>Painel de Administração</Text>
+            <MaterialIcons name="chevron-right" size={20} color={theme.colors.onSurfaceVariant} />
+          </Pressable>
+        ) : null}
+
         <Pressable style={styles.logoutButton} onPress={logout}>
           <Text style={styles.logoutText}>Terminar sessão</Text>
         </Pressable>

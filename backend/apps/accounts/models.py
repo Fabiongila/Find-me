@@ -30,6 +30,8 @@ class User(AbstractUser):
     username = None
     email = models.EmailField(unique=True)
     phone_number = models.CharField(max_length=20, blank=True)
+    province = models.CharField(max_length=100, blank=True)
+    municipality = models.CharField(max_length=100, blank=True)
     blocked_reason = models.CharField(max_length=255, blank=True)
 
     USERNAME_FIELD = "email"

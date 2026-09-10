@@ -100,7 +100,15 @@ export function MissingDetailsScreen({ route, navigation }: Props) {
             <Button
               label="Denunciar"
               variant="ghost"
-              onPress={() => navigation.navigate("Report", { targetType: "missing", targetId: id })}
+              onPress={() =>
+                navigation.navigate("Report", {
+                  targetType: "missing",
+                  targetId: id,
+                  caseLabel: person.full_name,
+                  caseMeta: `${person.age} anos • ${person.location.municipality}, ${person.location.province}`,
+                  casePhoto: person.primary_photo,
+                })
+              }
             />
           </>
         ) : person.status === "active" ? (

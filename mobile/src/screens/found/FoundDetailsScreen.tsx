@@ -99,7 +99,19 @@ export function FoundDetailsScreen({ route, navigation }: Props) {
           <>
             <Button label="Dar Pistas" onPress={() => navigation.navigate("CreateSighting", { caseType: "found", caseId: id, caseName: person.display_name })} />
             <Button label="Iniciar conversa privada" variant="secondary" onPress={handleStartConversation} />
-            <Button label="Denunciar" variant="ghost" onPress={() => navigation.navigate("Report", { targetType: "found", targetId: id })} />
+            <Button
+              label="Denunciar"
+              variant="ghost"
+              onPress={() =>
+                navigation.navigate("Report", {
+                  targetType: "found",
+                  targetId: id,
+                  caseLabel: person.display_name,
+                  caseMeta: `${person.location.municipality}, ${person.location.province}`,
+                  casePhoto: person.primary_photo,
+                })
+              }
+            />
           </>
         ) : person.status === "found_active" || person.status === "identified" ? (
           <Button label="Marcar como reencontrado com a família" onPress={handleMarkReunited} />

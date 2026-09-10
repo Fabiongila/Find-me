@@ -19,7 +19,14 @@ export type MainStackParamList = {
   Chat: { conversationId: number; title: string };
   Celebration: { caseType: "missing" | "found"; caseId: number };
   EditMissing: { id: number };
-  Report: { targetType: "missing" | "found" | "sighting" | "user"; targetId: number };
+  Report: {
+    targetType: "missing" | "found" | "sighting" | "user";
+    targetId: number;
+    caseLabel: string;
+    caseMeta: string;
+    casePhoto: string | null;
+  };
   Settings: undefined;
   Notifications: undefined;
+  AdminPanel: undefined;
 };

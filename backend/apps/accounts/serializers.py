@@ -7,8 +7,20 @@ from .models import User
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["id", "email", "first_name", "last_name", "phone_number", "is_staff", "date_joined"]
-        read_only_fields = ["id", "is_staff", "date_joined"]
+        fields = [
+            "id",
+            "email",
+            "first_name",
+            "last_name",
+            "phone_number",
+            "province",
+            "municipality",
+            "is_staff",
+            "is_active",
+            "blocked_reason",
+            "date_joined",
+        ]
+        read_only_fields = ["id", "is_staff", "is_active", "blocked_reason", "date_joined"]
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -16,7 +28,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "email", "password", "first_name", "last_name", "phone_number"]
+        fields = ["id", "email", "password", "first_name", "last_name", "phone_number", "province", "municipality"]
 
     def validate_password(self, value):
         password_validation.validate_password(value)

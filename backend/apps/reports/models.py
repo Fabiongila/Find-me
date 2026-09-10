@@ -8,10 +8,11 @@ from common.models import TimeStampedModel
 
 class Report(TimeStampedModel):
     class Reason(models.TextChoices):
-        FAKE_OR_FRAUD = "fake_or_fraud", "Ocorrência falsa ou fraudulenta"
-        DUPLICATE = "duplicate", "Registo duplicado"
-        INAPPROPRIATE = "inappropriate", "Conteúdo inadequado"
-        SPAM = "spam", "Spam ou abuso"
+        FAKE_OR_HOAX = "fake_or_hoax", "Informação falsa / trote de mau gosto"
+        FRAUD_OR_EXTORTION = "fraud_or_extortion", "Tentativa de fraude ou extorsão"
+        MINOR_PRIVACY_VIOLATION = "minor_privacy_violation", "Violação de privacidade de menor"
+        ALREADY_RESOLVED = "already_resolved", "Caso já resolvido ou antigo"
+        OFFENSIVE_PHOTO = "offensive_photo", "Fotografia inapropriada ou ofensiva"
         OTHER = "other", "Outro motivo"
 
     class Status(models.TextChoices):
