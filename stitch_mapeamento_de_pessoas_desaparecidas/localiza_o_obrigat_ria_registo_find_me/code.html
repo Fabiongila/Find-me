@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="pt"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-highest": "#e9e1df", "inverse-on-surface": "#f8efed", "background": "#fff8f6", "on-error-container": "#93000a", "inverse-surface": "#342f2e", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#763300", "secondary-container": "#6cf8bb", "on-secondary-fixed-variant": "#005236", "error-container": "#ffdad6", "tertiary-container": "#c5430f", "surface-container-high": "#efe6e4", "secondary-fixed": "#6ffbbe", "surface-dim": "#e1d8d6", "on-tertiary": "#ffffff", "tertiary-fixed": "#ffdbd0", "surface-container-low": "#fbf2f0", "on-error": "#ffffff", "secondary-fixed-dim": "#4edea3", "tertiary": "#9f3000", "on-surface": "#1e1b1a", "on-secondary-fixed": "#002113", "on-secondary-container": "#00714d", "primary-fixed": "#ffdbca", "secondary": "#006c49", "surface-tint": "#9b4500", "on-tertiary-container": "#fff1ed", "surface-container": "#f5ecea", "primary-fixed-dim": "#ffb68e", "outline": "#897267", "surface-variant": "#e9e1df", "on-tertiary-fixed-variant": "#832600", "surface": "#fff8f6", "surface-bright": "#fff8f6", "on-background": "#1e1b1a", "error": "#ba1a1a", "on-primary": "#ffffff", "tertiary-fixed-dim": "#ffb59d", "primary-container": "#b45309", "inverse-primary": "#ffb68e", "on-tertiary-fixed": "#390c00", "on-secondary": "#ffffff", "on-primary-fixed": "#331200", "primary": "#903f00", "on-surface-variant": "#564338", "outline-variant": "#ddc1b3", "on-primary-container": "#fff1eb" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "space-2xl": "3rem", "space-sm": "0.75rem", "space-2xs": "0.25rem", "space-xs": "0.5rem", "margin-mobile": "1rem", "space-md": "1rem", "gutter-desktop": "1.5rem", "space-lg": "1.5rem", "margin-tablet": "2rem", "gutter-mobile": "1rem", "space-3xl": "4rem", "margin-desktop": "3rem" }, "fontFamily": { "headline-sm": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"] }, "fontSize": { "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "30px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Voltar" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate max-w-[210px]">Registar</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Partilhar Alerta" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">share</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 bg-surface pb-safe"><div class="flex flex-col w-full pb-10">
+<!-- Progress Header -->
+<section class="px-margin-mobile pt-space-sm pb-space-xs">
+<div class="flex items-center justify-between mb-space-2xs">
+<span class="font-label-md text-label-md text-primary font-semibold tracking-wide">
+        Etapa 4 de 5
+      </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+        Localização do Desaparecimento
+      </span>
+</div>
+<!-- Smooth Animated Progress Track -->
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-700 ease-out" style="width: 80%;"></div>
+</div>
+</section>
+<!-- Warm Humanist Title & Purpose Note -->
+<section class="px-margin-mobile pt-space-xs pb-space-sm">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[28px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">
+        location_on
+      </span>
+<div class="flex-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight leading-tight">
+          Onde a pessoa foi vista pela última vez?
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-snug">
+          A indicação do local no mapa ajuda os voluntários e vizinhos do bairro a estarem atentos nos pontos certos.
+        </p>
+</div>
+</div>
+</section>
+<!-- Respect & Privacy Reassurance Pill Card -->
+<section class="px-margin-mobile mb-space-sm">
+<div class="bg-surface-container rounded-lg p-space-sm shadow-sm flex items-start gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[18px]">
+          verified_user
+        </span>
+</div>
+<div class="flex-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider block">
+          Proteção e Transparência
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-relaxed">
+<strong>Último local conhecido:</strong> Este ponto indica exclusivamente onde a pessoa estava quando foi avistada. Nunca utilizamos nem partilhamos a sua localização privada ou domicílio.
+        </p>
+</div>
+</div>
+</section>
+<!-- Search & Quick Device GPS Shortcut -->
+<section class="px-margin-mobile space-y-space-xs mb-space-sm">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[22px]">
+        search
+      </span>
+<input class="w-full h-13 pl-11 pr-4 bg-surface-container-lowest rounded-DEFAULT font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 shadow-sm focus:outline-none" id="location-search" placeholder="Pesquisar rua, paragem ou mercado (ex: Viana, Luanda)..." type="text" value="Estrada de Catete, km 14, Viana"/>
+<button aria-label="Limpar pesquisa" class="absolute right-3 w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95" id="clear-search" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<!-- Tacitle Instant Device Pin Shortcut -->
+<button class="w-full flex items-center justify-center gap-space-xs py-2.5 px-space-sm rounded-DEFAULT bg-surface-container-low text-primary hover:bg-surface-container-high transition-all active:scale-[0.99] text-left shadow-sm" id="btn-use-device" type="button">
+<span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: 'FILL' 1;">
+        my_location
+      </span>
+<span class="font-label-md text-label-md font-semibold truncate">
+        Usar localização atual do dispositivo como ponto de partida
+      </span>
+</button>
+</section>
+<!-- Interactive Visual Map Container -->
+<section class="px-margin-mobile mb-space-md">
+<div class="relative w-full h-[280px] rounded-lg overflow-hidden shadow-md bg-surface-container-highest">
+<!-- Embedded Location Map with static pipeline compatibility -->
+<div class="w-full h-full bg-cover bg-center transition-transform duration-300" data-location="Estrada de Catete, Viana, Luanda, Angola" id="map-canvas" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWDAeGwg84UgDW1EdiS4R0gVUW6FIRvW4iiaqMWS63wjO8kjAOMy6sEA7MKii6hhFiLcK5-g2X6j1w_GC7lwE2Mlo7ck8rlz53E7g5xcHjItGGB49AHwqO73RnJsXf-78msKnJO7Z1kIZSLmd27rBscWDoeQjK_St-bmdvdGu6DxpBGbSc5JwgKW7yZCTZzz1EY6t-j_CPgQgqYaogMOVXfYfhF1oLX3VgE3Ny0bGSRw1ns61cn5i8');"></div>
+<!-- Map Ambient Vignette / Scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/15 pointer-events-none"></div>
+<!-- Community Search Radius Simulation Ring -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-48 h-48 rounded-full bg-primary/15 border-none animate-pulse flex items-center justify-center">
+<div class="w-28 h-28 rounded-full bg-primary/20"></div>
+</div>
+</div>
+<!-- Draggable/Focusable Pin in Terracotta/Amber Theme -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none -mt-7">
+<div class="relative flex flex-col items-center animate-bounce duration-1000">
+<div class="bg-primary text-on-primary px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-ping"></span>
+<span class="font-label-sm text-label-sm font-bold tracking-tight">Último contacto</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[46px] drop-shadow-md -mt-1" style="font-variation-settings: 'FILL' 1;">
+            location_pin
+          </span>
+<div class="w-3 h-1.5 bg-black/40 rounded-full blur-[1px] -mt-2"></div>
+</div>
+</div>
+<!-- Community Helpful Guidance Ribbon -->
+<div class="absolute bottom-3 inset-x-3 bg-surface/90 backdrop-blur-md rounded-DEFAULT p-2 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">
+          touch_app
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface leading-tight">
+          Arraste o marcador ou toque no mapa para ajustar o local exato da ocorrência.
+        </p>
+</div>
+<!-- Floating Map Zoom Control Stacks -->
+<div class="absolute top-3 right-3 flex flex-col gap-1 shadow-sm">
+<button aria-label="Aumentar zoom" class="w-9 h-9 rounded-t-DEFAULT bg-surface text-on-surface flex items-center justify-center active:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button aria-label="Diminuir zoom" class="w-9 h-9 rounded-b-DEFAULT bg-surface text-on-surface flex items-center justify-center active:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Verified & Extracted Geo-Details (Solid Humanitarian Card) -->
+<section class="px-margin-mobile mb-space-md">
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+            Detalhes Confirmados
+          </h3>
+</div>
+<span class="inline-flex items-center gap-1 bg-secondary-fixed text-on-secondary-fixed px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+          Localização Fixada
+        </span>
+</div>
+<!-- Grid Data Specimen -->
+<div class="space-y-space-xs">
+<div class="bg-surface-container-low rounded-DEFAULT p-space-sm flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">
+            signpost
+          </span>
+<div class="flex-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Endereço de Referência</span>
+<p class="font-body-md text-body-md font-semibold text-on-surface truncate">Estrada de Catete, km 14</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="bg-surface-container-low rounded-DEFAULT p-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Província</span>
+<p class="font-body-md text-body-md font-medium text-on-surface truncate">Luanda</p>
+</div>
+<div class="bg-surface-container-low rounded-DEFAULT p-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Município</span>
+<p class="font-body-md text-body-md font-medium text-on-surface truncate">Viana</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="bg-surface-container-low rounded-DEFAULT p-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Bairro / Comuna</span>
+<p class="font-body-md text-body-md font-medium text-on-surface truncate">Capalanga</p>
+</div>
+<div class="bg-surface-container-low rounded-DEFAULT p-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Coordenadas</span>
+<p class="font-label-sm text-label-sm font-mono text-on-surface-variant truncate">
+              -8.9042°, 13.3756°
+            </p>
+</div>
+</div>
+</div>
+<!-- Mandatory Verification Checkbox Pill -->
+<label class="mt-space-sm flex items-center gap-space-xs cursor-pointer select-none bg-surface-container-high/50 p-space-xs rounded-DEFAULT">
+<input checked="" class="w-5 h-5 accent-primary rounded-md shrink-0 cursor-pointer" id="confirm-location-checkbox" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface leading-tight">
+          Confirmo que este foi o local ou área mais fidedigna onde a pessoa foi vista.
+        </span>
+</label>
+</div>
+</section>
+<!-- Action CTAs -->
+<section class="px-margin-mobile flex flex-col gap-space-xs mt-auto">
+<button class="w-full h-13 bg-primary text-on-primary font-label-lg text-label-lg font-semibold rounded-full shadow-md hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-space-xs" id="submit-location-btn" type="button">
+<span>Confirmar Localização e Continuar</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="w-full py-3 text-on-surface-variant font-label-lg text-label-lg hover:text-primary active:scale-95 transition-all text-center flex items-center justify-center gap-1" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Voltar à etapa anterior</span>
+</button>
+</section>
+</div>
+<script>
+  (function() {
+    const checkbox = document.getElementById('confirm-location-checkbox');
+    const submitBtn = document.getElementById('submit-location-btn');
+    const clearBtn = document.getElementById('clear-search');
+    const searchInput = document.getElementById('location-search');
+    const deviceBtn = document.getElementById('btn-use-device');
+    const mapCanvas = document.getElementById('map-canvas');
+
+    // Toggle button active state depending on mandatory check
+    if (checkbox && submitBtn) {
+      checkbox.addEventListener('change', () => {
+        if (!checkbox.checked) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-50', 'pointer-events-none');
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-50', 'pointer-events-none');
+        }
+      });
+    }
+
+    // Clear search handler
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus();
+      });
+    }
+
+    // Device location feedback microinteraction
+    if (deviceBtn && mapCanvas) {
+      deviceBtn.addEventListener('click', () => {
+        deviceBtn.classList.add('bg-primary-fixed');
+        setTimeout(() => {
+          deviceBtn.classList.remove('bg-primary-fixed');
+        }, 500);
+      });
+    }
+  })();
+</script></main></body></html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="pt-AO"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><title>Find-Me AO</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fff8f6;font-family:'Plus Jakarta Sans',sans-serif;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-bright": "#fff8f6", "tertiary-fixed-dim": "#ffb59d", "outline-variant": "#ddc1b3", "error-container": "#ffdad6", "secondary-fixed": "#6ffbbe", "inverse-on-surface": "#f8efed", "on-tertiary": "#ffffff", "on-surface": "#1e1b1a", "surface": "#fff8f6", "surface-container-lowest": "#ffffff", "surface-dim": "#e1d8d6", "primary-container": "#b45309", "on-primary-fixed-variant": "#763300", "on-secondary-container": "#00714d", "tertiary": "#9f3000", "on-primary-container": "#fff1eb", "on-error": "#ffffff", "surface-variant": "#e9e1df", "outline": "#897267", "on-secondary": "#ffffff", "primary": "#903f00", "on-error-container": "#93000a", "secondary": "#006c49", "tertiary-container": "#c5430f", "inverse-primary": "#ffb68e", "tertiary-fixed": "#ffdbd0", "surface-container-low": "#fbf2f0", "surface-container": "#f5ecea", "error": "#ba1a1a", "on-tertiary-container": "#fff1ed", "inverse-surface": "#342f2e", "surface-container-high": "#efe6e4", "primary-fixed": "#ffdbca", "on-tertiary-fixed-variant": "#832600", "surface-tint": "#9b4500", "on-primary": "#ffffff", "secondary-fixed-dim": "#4edea3", "secondary-container": "#6cf8bb", "background": "#fff8f6", "on-secondary-fixed": "#002113", "primary-fixed-dim": "#ffb68e", "on-secondary-fixed-variant": "#005236", "on-surface-variant": "#564338", "on-background": "#1e1b1a", "surface-container-highest": "#e9e1df", "on-primary-fixed": "#331200", "on-tertiary-fixed": "#390c00" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "margin-tablet": "2rem", "space-xl": "2rem", "gutter-mobile": "1rem", "space-3xl": "4rem", "margin-desktop": "3rem", "space-sm": "0.75rem", "space-md": "1rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-2xs": "0.25rem", "gutter-desktop": "1.5rem", "space-xs": "0.5rem", "space-2xl": "3rem" }, "fontFamily": { "display-lg-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"] }, "fontSize": { "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["22px", { "lineHeight": "30px", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen relative"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_2px_12px_rgba(120,53,15,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center"><span class="material-symbols-outlined text-primary text-[22px]">diversity_1</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">Find-Me <span class="text-tertiary-container font-bold">AO</span></span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none mt-space-2xs">Procurar</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Casos de Solidariedade" class="w-11 h-11 rounded-full flex items-center justify-center text-tertiary transition-colors hover:bg-surface-container"><span class="material-symbols-outlined text-[24px]">favorite</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-32 bg-surface"><div class="flex flex-col w-full">
+<!-- Search & Geographic Bar -->
+<div class="px-gutter-mobile pt-space-xs pb-space-xs">
+<div class="relative flex items-center w-full bg-surface-container-lowest rounded-full shadow-[0_2px_10px_rgba(120,53,15,0.06)] h-12 px-space-md">
+<span class="material-symbols-outlined text-primary text-[22px] shrink-0">explore</span>
+<input aria-label="Explorar província ou município" class="w-full bg-transparent border-none outline-none font-body-md text-body-md text-on-surface placeholder:text-outline px-space-xs" id="geo-search-input" placeholder="Explorar província ou município (ex: Luanda, Benguela...)" type="text" value="Viana, Luanda"/>
+<button aria-label="Limpar pesquisa" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-primary transition-colors shrink-0" id="clear-search-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+<div class="w-px h-5 bg-surface-container-highest mx-space-2xs"></div>
+<button aria-label="Minha localização atual" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container hover:bg-primary-fixed transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]">my_location</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips Ribbon -->
+<div class="w-full overflow-x-auto no-scrollbar px-gutter-mobile py-space-2xs">
+<div class="flex items-center gap-space-xs shrink-0 pr-gutter-mobile">
+<button class="filter-chip px-space-md py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-all duration-200 active:scale-95" data-filter="todos" type="button">
+<span>Todos</span>
+<span class="bg-surface-container-lowest/25 px-1.5 py-0.5 rounded-full font-label-sm text-label-sm">18</span>
+</button>
+<button class="filter-chip px-space-md py-space-xs rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-all duration-200 active:scale-95 hover:bg-surface-container-low" data-filter="procurando" type="button">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span>Procurando</span>
+<span class="bg-surface-container-high text-tertiary-container px-1.5 py-0.5 rounded-full font-label-sm text-label-sm">11</span>
+</button>
+<button class="filter-chip px-space-md py-space-xs rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-all duration-200 active:scale-95 hover:bg-surface-container-low" data-filter="pista" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>Possível Pista</span>
+<span class="bg-surface-container-high text-secondary px-1.5 py-0.5 rounded-full font-label-sm text-label-sm">4</span>
+</button>
+<button class="filter-chip px-space-md py-space-xs rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-all duration-200 active:scale-95 hover:bg-surface-container-low" data-filter="encontrados" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<span>Acolhidos</span>
+<span class="bg-surface-container-high text-secondary px-1.5 py-0.5 rounded-full font-label-sm text-label-sm">3</span>
+</button>
+</div>
+</div>
+<!-- Interactive Map Canvas Container -->
+<div class="relative w-full px-gutter-mobile pt-space-xs pb-space-sm">
+<div class="relative w-full h-[400px] rounded-lg overflow-hidden shadow-[0_4px_24px_rgba(120,53,15,0.08)] bg-surface-container">
+<!-- Angola Themed Realistic Map Representation -->
+<div class="w-full h-full bg-cover bg-center" data-location="Luanda, Angola" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAJM8GMrWY5eQFK_Vs5laQhuNorHpk5NyrowOZdDdCI7WBHgCfAHE_B_K82x7EnQojkVYH4O6YHM6vMev_rUp1IGfUsogQ8y6AuXI3rDxPKPZOmt4o7aTMjihPDsfYN4e2JmNqcNcsZAGDhmjLa3PoJkqq-5euQtzw_dPVIoqdiQvj-VCmi8gXZE2Lovv2AqGRoKy0yI6LDMHQmwOMn5CupyEytUeiFuxY3VE3FvY4y6HNbLQss8nvm')"></div>
+<!-- Warm Sunlit Map Overlay Wash -->
+<div class="absolute inset-0 bg-gradient-to-b from-primary-fixed/15 via-transparent to-surface/40 pointer-events-none"></div>
+<!-- Solidary Vigilance Counter Floating Pill -->
+<div class="absolute top-3 left-3 right-3 flex justify-center pointer-events-none">
+<div class="pointer-events-auto bg-surface-container-lowest/95 backdrop-blur-md px-space-md py-1.5 rounded-full shadow-[0_4px_16px_rgba(120,53,15,0.12)] flex items-center gap-2">
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">
+            142 voluntários atentos em Luanda hoje
+          </span>
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+</div>
+</div>
+<!-- Map Interaction Floating Tools -->
+<div class="absolute right-3 top-14 flex flex-col gap-1.5 z-20">
+<button aria-label="Aumentar zoom" class="w-9 h-9 rounded-full bg-surface-container-lowest/95 shadow-md flex items-center justify-center text-on-surface hover:text-primary transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button aria-label="Diminuir zoom" class="w-9 h-9 rounded-full bg-surface-container-lowest/95 shadow-md flex items-center justify-center text-on-surface hover:text-primary transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<button aria-label="Modo satélite e camadas" class="w-9 h-9 rounded-full bg-surface-container-lowest/95 shadow-md flex items-center justify-center text-on-surface hover:text-primary transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">layers</span>
+</button>
+</div>
+<!-- Map Interactive Markers Layer -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- 1. ACTIVE Pin: Viana (Mercado do 30) - Mateus Ndala -->
+<button aria-label="Caso Mateus Ndala em Viana" class="pointer-events-auto absolute top-[44%] left-[48%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer focus:outline-none" id="pin-viana" type="button">
+<!-- Pulsing Halo -->
+<div class="relative flex items-center justify-center">
+<span class="absolute w-14 h-14 rounded-full bg-tertiary-container/25 animate-ping"></span>
+<span class="absolute w-12 h-12 rounded-full bg-tertiary-container/35"></span>
+<!-- Circular Photo Marker -->
+<div class="relative w-11 h-11 rounded-full p-0.5 bg-tertiary-container shadow-[0_4px_12px_rgba(197,67,15,0.4)] flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
+<img class="w-full h-full object-cover rounded-full" data-alt="Dignified warm portrait photograph of Mateus Ndala, an 8-year-old Angolan boy with expressive joyful eyes, wearing a sunny yellow t-shirt, glowing natural African sunlight, warm earth-toned blurred background, humanitarian respectful composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfRaz6LVPgLjqFuKPcASz8Fc3XZ8rsPYaMa9aG3irCCZ34XAtS242asRDDG658R2Ot_evlqTZLt6uRS2GsCOEdlnI1rC3P2bE935hnhAuXsEXcrQRvDaFiD2_0u_UbOPGMf7n9k-JAQQ0uEiyaNvXQP4IyYwhgCNbo9v33E7NY7McTgJeVOhmhKnvwfbfqiSbIB08yFfLHLT8SDad0iWqitwlkpJWnvojcoaLet97-i4GKTTHHJFAl"/>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-tertiary rounded-full flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-on-tertiary text-[10px]">priority_high</span>
+</span>
+</div>
+</div>
+<!-- Label Pill -->
+<span class="mt-1 px-2 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label-sm text-label-sm shadow-sm whitespace-nowrap">
+            Viana • Mateus (8a)
+          </span>
+</button>
+<!-- 2. Pin: Cazenga - Alerta Comunitário Coletivo -->
+<button aria-label="Alerta Comunitário no Cazenga" class="pointer-events-auto absolute top-[28%] left-[28%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer focus:outline-none" id="pin-cazenga" type="button">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-10 h-10 rounded-full bg-primary-container/20"></span>
+<div class="relative w-9 h-9 rounded-full bg-primary-container shadow-[0_4px_12px_rgba(180,83,9,0.3)] flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
+<span class="material-symbols-outlined text-on-primary-container text-[18px]">notifications_active</span>
+</div>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm whitespace-nowrap">
+            Cazenga • 2 Pistas
+          </span>
+</button>
+<!-- 3. Pin: Lobito, Benguela - Papa António Bento -->
+<button aria-label="Caso Papa António Bento no Lobito" class="pointer-events-auto absolute top-[74%] left-[68%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer focus:outline-none" id="pin-lobito" type="button">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-10 h-10 rounded-full bg-secondary/20"></span>
+<div class="relative w-9 h-9 rounded-full p-0.5 bg-secondary shadow-[0_4px_12px_rgba(0,108,73,0.3)] flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
+<img class="w-full h-full object-cover rounded-full" data-alt="Respectful warm photo portrait of Papa António Bento, a 71-year-old elderly Angolan grandfather with gentle smile, silver grey hair, wearing a respectful patterned blue shirt, soft natural outdoor illumination in Benguela, rich warm contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh3kJH-tsuVWKki4y2GH0cM1m86FQwaOVgvIPCoL82AZlUz3Ub1VvqTYlKge5PFi-TfeYb4Q6npp9ktHpoDrZBDETDNhPwNG9f5N-85xuyq31ygUKuUprB21VoRrTTwaH05uDRKIRE5KVR5flr0WrIqPD6csCxKgNgAE0G9hyUpIGOadRw-17zZ7_v_pBsgjGL_qt_rRjVkExMt1QEdt9sNYgpsL36B-8OUuNg0sUdVqbYAcKNRay"/>
+</div>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm whitespace-nowrap">
+            Lobito • Sr. Bento (71a)
+          </span>
+</button>
+</div>
+<!-- Quick Map Center Indicator Badge -->
+<div class="absolute bottom-3 left-3 z-20">
+<span class="px-space-xs py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-xs font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 shadow-xs">
+<span class="material-symbols-outlined text-[14px] text-primary">pin_drop</span>
+          Luanda Metro &amp; Províncias
+        </span>
+</div>
+</div>
+</div>
+<!-- Selected Case Floating & Expandable Bottom Card -->
+<div class="px-gutter-mobile pb-space-md">
+<div class="w-full bg-surface-container-lowest rounded-lg shadow-[0_8px_30px_rgba(120,53,15,0.09)] p-space-md flex flex-col gap-space-sm transition-all duration-300" id="selected-case-card">
+<!-- Card Handle for Tactile Affordance -->
+<div class="w-10 h-1 rounded-full bg-surface-container-highest mx-auto -mt-1 mb-1"></div>
+<!-- Header: Photo, Identification & Status Badge -->
+<div class="flex items-start gap-space-md">
+<!-- Humanist Framed Portrait -->
+<div class="relative w-20 h-24 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Direct close-up identification photograph of Mateus Ndala, 8 years old Angolan child with kind curious gaze, authentic natural African family portrait, bright daylight, warm ochre tones, clear facial features for identification." id="card-case-photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmfVrA-mJQLuSk6biKoZTumZaDSxN7UXllzZouQiJ9A7hBSk29tYFso9OBbmV_XqR9njXX1PDY72xfkF2sdnCTcY_xlKTlCaKEWpASB4uwvaNGjymyNkbSGW99qxTyR49RuGkIoQio3U1UwZPeNjDPZdgXhlI-xNFHcdeXBrOo-z24FkvoxfKtvTIb9Y4Xh_3Xie7XoLznkn7enxHcSvpV3BBJA8yD9WF8kObscosgAv_U0rXyRkgA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+<span class="absolute bottom-1 left-1.5 font-label-sm text-label-sm text-white font-bold tracking-tight">8 anos</span>
+</div>
+<!-- Case Information Stack -->
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<!-- Status Pill -->
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+              Procurando
+            </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Há 4 dias</span>
+</div>
+<!-- Name -->
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate leading-tight mt-0.5" id="card-case-name">
+            Mateus Ndala
+          </h2>
+<!-- Precise Community Location -->
+<div class="flex items-start gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">location_on</span>
+<p class="font-body-sm text-body-sm line-clamp-2 leading-tight">
+<span class="font-semibold text-on-surface">Viana, Luanda</span> • Junto à paragem de táxis do Capalanga (Mercado do 30)
+            </p>
+</div>
+</div>
+</div>
+<!-- Quick Observational Cue Pill Box -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-xs flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">checkroom</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold tracking-wider">Última roupa avistada</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Camisola amarela e calções azuis de desporto</span>
+</div>
+</div>
+<!-- Direct Community Action Buttons -->
+<div class="grid grid-cols-2 gap-space-xs pt-space-2xs">
+<button class="w-full h-12 rounded-full bg-tertiary text-on-tertiary font-label-lg text-label-lg flex items-center justify-center gap-1.5 shadow-[0_4px_14px_rgba(159,48,0,0.3)] active:scale-98 transition-all hover:bg-tertiary-container" id="btn-send-clue" type="button">
+<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+<span>Dar Pista Aqui</span>
+</button>
+<button class="w-full h-12 rounded-full bg-surface-container-high text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-98 transition-all hover:bg-surface-container-highest" id="btn-view-dossier" type="button">
+<span class="material-symbols-outlined text-[20px]">folder_shared</span>
+<span>Ver Dossiê</span>
+</button>
+</div>
+<!-- Reassurance Micro-banner -->
+<div class="flex items-center justify-center gap-1.5 pt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[16px]">shield_person</span>
+<span class="font-label-sm text-label-sm">Todas as pistas são validadas pela comissão de apoio familiar</span>
+</div>
+</div>
+</div>
+<!-- Local Municipal Vigilance Groups Snapshot -->
+<div class="px-gutter-mobile pb-space-lg flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Grupos de Busca em Atividade</h3>
+<span class="font-label-sm text-label-sm text-primary font-bold">Ver todos</span>
+</div>
+<!-- Group Row 1 -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-sm shadow-xs flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Brigada Viana Solidária</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">48 membros varrendo a zona do 30</span>
+</div>
+</div>
+<button class="px-space-sm py-1.5 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm font-semibold hover:bg-primary-fixed transition-colors" type="button">
+        Juntar-se
+      </button>
+</div>
+<!-- Group Row 2 -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-sm shadow-xs flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Rádio Comunitária Cazenga</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Alertas sonoros a cada hora</span>
+</div>
+</div>
+<button class="px-space-sm py-1.5 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm font-semibold hover:bg-primary-fixed transition-colors" type="button">
+        Ouvir
+      </button>
+</div>
+</div>
+<!-- Micro-Interactivity Script -->
+<script>
+    (function() {
+      // Filter Chips Selection State
+      const chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => {
+            c.classList.remove('bg-primary-container', 'text-on-primary-container');
+            c.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          });
+          chip.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+          chip.classList.add('bg-primary-container', 'text-on-primary-container');
+        });
+      });
+
+      // Clear search button micro-behavior
+      const searchInput = document.getElementById('geo-search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          searchInput.focus();
+        });
+      }
+
+      // Dynamic Card State Switch on Pin Click
+      const pinViana = document.getElementById('pin-viana');
+      const pinCazenga = document.getElementById('pin-cazenga');
+      const pinLobito = document.getElementById('pin-lobito');
+      const caseCard = document.getElementById('selected-case-card');
+
+      const caseData = {
+        viana: {
+          name: "Mateus Ndala",
+          age: "8 anos",
+          status: "Procurando",
+          statusBadgeBg: "bg-tertiary-fixed text-on-tertiary-fixed",
+          statusDot: "bg-tertiary animate-pulse",
+          time: "Há 4 dias",
+          location: "Viana, Luanda • Junto à paragem de táxis do Capalanga",
+          clothing: "Camisola amarela e calções azuis de desporto"
+        },
+        cazenga: {
+          name: "Alerta de Pistas: Menina Encontrada",
+          age: "Aprox. 5 anos",
+          status: "Possível Pista",
+          statusBadgeBg: "bg-secondary-container text-on-secondary-container",
+          statusDot: "bg-secondary",
+          time: "Há 2 horas",
+          location: "Cazenga, Luanda • Esquadra do Calawenda",
+          clothing: "Vestido rosa com estampas florais e sandálias brancas"
+        },
+        lobito: {
+          name: "Papa António Bento",
+          age: "71 anos",
+          status: "Procurando",
+          statusBadgeBg: "bg-tertiary-fixed text-on-tertiary-fixed",
+          statusDot: "bg-tertiary animate-pulse",
+          time: "Há 1 dia",
+          location: "Lobito, Benguela • Bairro da Caponte, próximo à linha-férrea",
+          clothing: "Camisa social azul clara, calça preta e bengala de madeira"
+        }
+      };
+
+      function updateCard(key) {
+        const item = caseData[key];
+        if (!item || !caseCard) return;
+
+        // Brief tactile feedback bounce
+        caseCard.classList.add('scale-[0.98]');
+        setTimeout(() => {
+          caseCard.classList.remove('scale-[0.98]');
+        }, 150);
+
+        const nameEl = document.getElementById('card-case-name');
+        if (nameEl) nameEl.textContent = item.name;
+      }
+
+      if (pinViana) pinViana.addEventListener('click', () => updateCard('viana'));
+      if (pinCazenga) pinCazenga.addEventListener('click', () => updateCard('cazenga'));
+      if (pinLobito) pinLobito.addEventListener('click', () => updateCard('lobito'));
+    })();
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe pointer-events-none" data-active-classes="text-primary font-label-md"><div class="mx-gutter-mobile mb-space-xs pointer-events-auto bg-surface-container-lowest/95 backdrop-blur-2xl rounded-lg shadow-[0_8px_30px_rgba(67,34,10,0.08)] px-space-xs py-space-2xs"><div class="relative flex items-center justify-around h-16"><a class="flex flex-col items-center justify-center w-14 h-14 rounded-full text-on-surface-variant hover:text-primary transition-all" data-path="inicio" href="#"><span class="material-symbols-outlined text-[24px]">roofing</span><span class="font-label-sm text-label-sm mt-0.5">Início</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-14 h-14 rounded-full transition-all text-primary font-label-md" data-path="procurar" href="#"><span class="material-symbols-outlined text-[24px]">search</span><span class="font-label-sm text-label-sm mt-0.5">Procurar</span></a><div class="relative -top-5 flex flex-col items-center justify-center"><a class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_8px_20px_rgba(180,83,9,0.35)] active:scale-95 transition-transform hover:bg-primary" data-path="registar-caso" href="#"><span class="material-symbols-outlined text-[30px]">add</span></a><span class="font-label-sm text-label-sm text-primary font-semibold mt-1">Registar</span></div><a class="flex flex-col items-center justify-center w-14 h-14 rounded-full text-on-surface-variant hover:text-primary transition-all" data-path="comunidade" href="#"><span class="material-symbols-outlined text-[24px]">handshake</span><span class="font-label-sm text-label-sm mt-0.5">Apoio</span></a><a class="flex flex-col items-center justify-center w-14 h-14 rounded-full text-on-surface-variant hover:text-primary transition-all" data-path="perfil" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-label-sm text-label-sm mt-0.5">Perfil</span></a></div></div></nav></body></html>
