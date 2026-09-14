@@ -28,3 +28,4 @@ cd mobile && npm install
 cp .env.example .env   # ajustar EXPO_PUBLIC_API_URL para o IP da máquina
 npm run start
 ```
+# Find-me
