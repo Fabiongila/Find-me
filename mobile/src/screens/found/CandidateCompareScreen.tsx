@@ -1,7 +1,7 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useEffect, useState } from "react";
-import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { chatApi } from "../../api/chat.api";
@@ -14,6 +14,7 @@ import { MainStackParamList } from "../../navigation/types";
 import { theme } from "../../theme/theme";
 import { FoundPersonDetail } from "../../types/found.types";
 import { MissingPersonDetail } from "../../types/missing.types";
+import { showAlert } from "../../utils/alert";
 
 type Props = NativeStackScreenProps<MainStackParamList, "CandidateCompare">;
 
@@ -36,7 +37,7 @@ export function CandidateCompareScreen({ route, navigation }: Props) {
       const response = await chatApi.startConversation("missing", missingPersonId);
       navigation.navigate("Chat", { conversationId: response.data.id, title: missingPerson!.full_name });
     } catch {
-      Alert.alert("Não foi possível iniciar a conversa", "Tente novamente dentro de instantes.");
+      showAlert("Não foi possível iniciar a conversa", "Tente novamente dentro de instantes.");
     } finally {
       setStarting(false);
     }

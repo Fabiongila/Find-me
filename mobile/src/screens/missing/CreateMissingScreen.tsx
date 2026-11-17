@@ -1,6 +1,6 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useState } from "react";
-import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { missingApi } from "../../api/missing.api";
@@ -14,6 +14,7 @@ import { MainStackParamList } from "../../navigation/types";
 import { theme } from "../../theme/theme";
 import { LocationValue } from "../../types/location.types";
 import { Sex } from "../../types/missing.types";
+import { showAlert } from "../../utils/alert";
 
 type Props = NativeStackScreenProps<MainStackParamList, "CreateMissing">;
 
@@ -81,7 +82,7 @@ export function CreateMissingScreen({ navigation }: Props) {
       }
       navigation.replace("MissingDetails", { id: person.id });
     } catch {
-      Alert.alert("Não foi possível publicar", "Verifique os dados e tente novamente.");
+      showAlert("Não foi possível publicar", "Verifique os dados e tente novamente.");
     } finally {
       setSubmitting(false);
     }

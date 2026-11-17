@@ -31,7 +31,7 @@ export const foundApi = {
   },
 
   async uploadPhoto(id: number, uri: string, isPrimary = true): Promise<void> {
-    await apiClient.post(`/found-persons/${id}/upload_photo/`, photoFormData(uri, isPrimary), {
+    await apiClient.post(`/found-persons/${id}/upload_photo/`, await photoFormData(uri, isPrimary), {
       headers: { "Content-Type": "multipart/form-data" },
     });
   },

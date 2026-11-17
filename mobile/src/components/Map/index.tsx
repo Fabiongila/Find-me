@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import MapView, { Marker, Region } from "react-native-maps";
+import { MapView, Marker, Region } from "../NativeMap";
 
 import { theme } from "../../theme/theme";
 

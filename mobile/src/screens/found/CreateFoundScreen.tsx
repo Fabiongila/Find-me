@@ -1,6 +1,6 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useState } from "react";
-import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { foundApi } from "../../api/found.api";
@@ -14,6 +14,7 @@ import { MainStackParamList } from "../../navigation/types";
 import { theme } from "../../theme/theme";
 import { AgeBracket, PhysicalState, ShelterStatus } from "../../types/found.types";
 import { LocationValue } from "../../types/location.types";
+import { showAlert } from "../../utils/alert";
 
 type Props = NativeStackScreenProps<MainStackParamList, "CreateFound">;
 
@@ -96,7 +97,7 @@ export function CreateFoundScreen({ navigation }: Props) {
       }
       navigation.replace("PossibleMatches", { foundPersonId: person.id });
     } catch {
-      Alert.alert("Não foi possível publicar", "Verifique os dados e tente novamente.");
+      showAlert("Não foi possível publicar", "Verifique os dados e tente novamente.");
     } finally {
       setSubmitting(false);
     }

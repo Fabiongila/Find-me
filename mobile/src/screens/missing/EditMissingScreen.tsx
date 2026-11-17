@@ -1,6 +1,6 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useEffect, useState } from "react";
-import { Alert, ScrollView, StyleSheet, Text } from "react-native";
+import { ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { missingApi } from "../../api/missing.api";
@@ -9,6 +9,7 @@ import { Input } from "../../components/Input";
 import { Loading } from "../../components/Loading";
 import { MainStackParamList } from "../../navigation/types";
 import { theme } from "../../theme/theme";
+import { showAlert } from "../../utils/alert";
 
 type Props = NativeStackScreenProps<MainStackParamList, "EditMissing">;
 
@@ -39,7 +40,7 @@ export function EditMissingScreen({ route, navigation }: Props) {
       });
       navigation.goBack();
     } catch {
-      Alert.alert("Não foi possível guardar as alterações");
+      showAlert("Não foi possível guardar as alterações");
     } finally {
       setSubmitting(false);
     }

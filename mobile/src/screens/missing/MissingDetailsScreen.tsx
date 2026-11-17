@@ -1,7 +1,7 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useEffect, useState } from "react";
-import { Alert, ScrollView, Share, StyleSheet, Text, View } from "react-native";
+import { ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { chatApi } from "../../api/chat.api";
@@ -17,6 +17,7 @@ import { MainStackParamList } from "../../navigation/types";
 import { theme } from "../../theme/theme";
 import { MissingPersonDetail } from "../../types/missing.types";
 import { Sighting } from "../../types/sighting.types";
+import { showAlert } from "../../utils/alert";
 import { formatDateTime } from "../../utils/formatting";
 
 type Props = NativeStackScreenProps<MainStackParamList, "MissingDetails">;
@@ -61,7 +62,7 @@ export function MissingDetailsScreen({ route, navigation }: Props) {
       const response = await chatApi.startConversation("missing", id);
       navigation.navigate("Chat", { conversationId: response.data.id, title: person!.full_name });
     } catch {
-      Alert.alert("Não é possível iniciar conversa", "Este pode ser o seu próprio caso.");
+      showAlert("Não é possível iniciar conversa", "Este pode ser o seu próprio caso.");
     }
   }
 

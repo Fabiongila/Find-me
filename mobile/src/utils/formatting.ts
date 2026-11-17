@@ -1,11 +1,21 @@
-export function photoFormData(uri: string, isPrimary = true): FormData {
-  const filename = uri.split("/").pop() ?? "photo.jpg";
-  const match = /\.(\w+)$/.exec(filename);
-  const type = match ? `image/${match[1] === "jpg" ? "jpeg" : match[1]}` : "image/jpeg";
+import { Platform } from "react-native";
 
+export async function photoFormData(uri: string, isPrimary = true): Promise<FormData> {
   const form = new FormData();
-  // React Native's FormData accepts this shape even though it's not a real Blob.
-  form.append("image", { uri, name: filename, type } as unknown as Blob);
+
+  if (Platform.OS === "web") {
+    // On web the picker returns a blob:/data: URL, so upload the real file contents.
+    const blob = await (await fetch(uri)).blob();
+    const extension = blob.type.split("/")[1] ?? "jpeg";
+    form.append("image", blob, `photo.${extension}`);
+  } else {
+    const filename = uri.split("/").pop() ?? "photo.jpg";
+    const match = /\.(\w+)$/.exec(filename);
+    const type = match ? `image/${match[1] === "jpg" ? "jpeg" : match[1]}` : "image/jpeg";
+    // React Native's FormData accepts this shape even though it's not a real Blob.
+    form.append("image", { uri, name: filename, type } as unknown as Blob);
+  }
+
   form.append("is_primary", String(isPrimary));
   return form;
 }

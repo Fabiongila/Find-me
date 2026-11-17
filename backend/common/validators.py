@@ -27,7 +27,13 @@ def strip_image_metadata(uploaded_file):
     """
     uploaded_file.seek(0)
     image = Image.open(uploaded_file)
-    image = image.convert("RGB") if image.mode not in ("RGB", "RGBA") else image
+    # JPEG has no alpha channel, so flatten transparent images onto white.
+    if image.mode in ("RGBA", "LA") or (image.mode == "P" and "transparency" in image.info):
+        rgba = image.convert("RGBA")
+        image = Image.new("RGB", rgba.size, (255, 255, 255))
+        image.paste(rgba, mask=rgba.getchannel("A"))
+    elif image.mode != "RGB":
+        image = image.convert("RGB")
 
     clean_data = list(image.getdata())
     clean_image = Image.new(image.mode, image.size)

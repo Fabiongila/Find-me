@@ -1,7 +1,7 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button } from "../../components/Button";
@@ -9,6 +9,7 @@ import { PasswordStrength } from "../../components/PasswordStrength";
 import { useAuth } from "../../hooks/useAuth";
 import { AuthStackParamList } from "../../navigation/AuthNavigator";
 import { theme } from "../../theme/theme";
+import { showAlert } from "../../utils/alert";
 
 type Props = NativeStackScreenProps<AuthStackParamList, "Register">;
 
@@ -38,7 +39,7 @@ export function RegisterScreen({ navigation }: Props) {
         municipality: municipality.trim() || undefined,
       });
     } catch {
-      Alert.alert("Não foi possível criar a conta", "Verifique os dados e tente novamente.");
+      showAlert("Não foi possível criar a conta", "Verifique os dados e tente novamente.");
     } finally {
       setLoading(false);
     }

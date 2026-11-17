@@ -1,7 +1,7 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useCallback, useEffect, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AdminStats, moderationApi } from "../../api/moderation.api";
@@ -12,6 +12,7 @@ import { MainStackParamList } from "../../navigation/types";
 import { theme } from "../../theme/theme";
 import { Report } from "../../types/report.types";
 import { User } from "../../types/user.types";
+import { showAlert } from "../../utils/alert";
 import { timeAgo } from "../../utils/formatting";
 
 type Props = NativeStackScreenProps<MainStackParamList, "AdminPanel">;
@@ -60,7 +61,7 @@ export function AdminScreen({}: Props) {
       await moderationApi.resolveReport(report.id, action);
       loadAll();
     } catch {
-      Alert.alert("Não foi possível concluir a ação");
+      showAlert("Não foi possível concluir a ação");
     }
   }
 

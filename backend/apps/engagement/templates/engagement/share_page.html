@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ s.label|capfirst }}: {{ s.name }} · Find-Me Angola</title>
+  <meta name="description" content="{{ description }}">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Find-Me Angola">
+  <meta property="og:title" content="{{ s.kicker|capfirst }}: {{ s.name }}">
+  <meta property="og:description" content="{{ description }}. {{ s.call_to_action }}">
+  <meta property="og:url" content="{{ share_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cartaz do caso de {{ s.name }}">
+  <meta property="og:locale" content="pt_PT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ s.kicker|capfirst }}: {{ s.name }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="theme-color" content="{{ s.accent }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --accent: {{ s.accent }}; --surface: #fff8f6; --low: #f5ecea; --ink: #1e1b1a; --muted: #564338; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--surface); color: var(--ink); font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 820px) { main { grid-template-columns: 360px minmax(0, 1fr); align-items: start; padding-top: 48px; } }
+    .poster { width: 100%; max-width: 360px; margin: 0 auto; border-radius: 24px; box-shadow: 0 18px 48px rgba(30, 27, 26, .18); display: block; }
+    .kicker { color: var(--accent); font-weight: 800; letter-spacing: .08em; font-size: 13px; margin: 0 0 8px; }
+    h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 16px; }
+    .facts { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; font-weight: 600; }
+    .facts li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 10px; }
+    .detail { color: var(--muted); line-height: 1.5; margin: 0 0 24px; }
+    .cta { background: var(--accent); color: #fff; border-radius: 16px; padding: 20px; margin-bottom: 24px; }
+    .cta p { margin: 0 0 14px; font-weight: 600; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 800; }
+    .button.light { background: #fff; color: var(--accent); }
+    h2 { font-size: 15px; margin: 0 0 12px; }
+    .share { display: flex; flex-wrap: wrap; gap: 10px; }
+    .share a, .share button { background: var(--low); color: var(--ink); min-height: 44px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    footer { grid-column: 1 / -1; color: var(--muted); font-size: 13px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="poster" src="{{ story_image }}" alt="Cartaz do caso de {{ s.name }}" width="1080" height="1920">
+
+    <section>
+      <p class="kicker">{{ s.kicker }}</p>
+      <h1>{{ s.name }}</h1>
+      <ul class="facts">
+        {% if s.facts %}<li>{{ s.facts|join:" · " }}</li>{% endif %}
+        {% if s.place %}<li>{{ s.place }}</li>{% endif %}
+        <li>{{ s.when }}</li>
+      </ul>
+      {% if s.detail %}<p class="detail">{{ s.detail }}</p>{% endif %}
+
+      <div class="cta">
+        <p>{{ s.call_to_action }}</p>
+        <a class="button light" href="{{ app_link }}">Abrir na app Find-Me</a>
+      </div>
+
+      <h2>Partilhe para chegar a mais pessoas</h2>
+      <div class="share">
+        <a href="https://wa.me/?text={{ s.kicker|capfirst|urlencode }}%3A%20{{ s.name|urlencode }}%20{{ share_url|urlencode }}" target="_blank" rel="noopener"><span class="dot" style="background:#25D366"></span>WhatsApp</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}" target="_blank" rel="noopener"><span class="dot" style="background:#1877F2"></span>Facebook</a>
+        <a href="https://twitter.com/intent/tweet?text={{ s.kicker|capfirst|urlencode }}%3A%20{{ s.name|urlencode }}&url={{ share_url|urlencode }}" target="_blank" rel="noopener"><span class="dot" style="background:#000"></span>X</a>
+        <a href="https://t.me/share/url?url={{ share_url|urlencode }}&text={{ s.kicker|capfirst|urlencode }}%3A%20{{ s.name|urlencode }}" target="_blank" rel="noopener"><span class="dot" style="background:#229ED9"></span>Telegram</a>
+        <a href="{{ story_image }}&download=1"><span class="dot" style="background:var(--accent)"></span>Descarregar cartaz</a>
+        <button type="button" onclick="navigator.clipboard.writeText('{{ share_url|escapejs }}').then(() => this.lastChild.textContent = 'Link copiado')"><span class="dot" style="background:var(--muted)"></span><span>Copiar link</span></button>
+      </div>
+    </section>
+
+    <footer>Find-Me Angola · Plataforma comunitária para reencontrar quem amamos</footer>
+  </main>
+</body>
+</html>

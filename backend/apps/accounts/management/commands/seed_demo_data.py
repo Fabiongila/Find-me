@@ -15,11 +15,19 @@ from apps.notifications.services import notify
 from apps.reports.models import Report
 from apps.sightings.models import Sighting
 
+from ._demo_bulk import seed_bulk
+
 DEMO_PASSWORD = "demo1234"
 
 
 class Command(BaseCommand):
     help = "Popula a base de dados com utilizadores, casos, pistas, chat e notificações de demonstração."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--missing", type=int, default=40, help="Casos de desaparecidos gerados em massa.")
+        parser.add_argument("--found", type=int, default=20, help="Casos de pessoas encontradas gerados em massa.")
+        parser.add_argument("--no-photos", action="store_true", help="Não gerar fotos de exemplo.")
+        parser.add_argument("--reset", action="store_true", help="Apaga e volta a gerar os dados em massa.")
 
     def handle(self, *args, **options):
         now = timezone.now()
@@ -106,11 +114,11 @@ class Command(BaseCommand):
         )
 
         found_child, _ = FoundPerson.objects.get_or_create(
-            found_at=now - timedelta(days=1, hours=6),
+            created_by=joao,
             found_location=loc_cazenga,
             age_bracket=FoundPerson.AgeBracket.CHILD,
             defaults=dict(
-                created_by=joao,
+                found_at=now - timedelta(days=1, hours=6),
                 status=FoundPerson.Status.FOUND_ACTIVE,
                 clothing_description="Camisola amarela, calções escuros.",
                 physical_state=[FoundPerson.PhysicalState.HEALTHY, FoundPerson.PhysicalState.DISORIENTED],
@@ -197,6 +205,8 @@ class Command(BaseCommand):
             reason=Report.Reason.ALREADY_RESOLVED,
             defaults={"description": "Parece já existir um registo igual a este."},
         )
+
+        seed_bulk(self.stdout, now, options["missing"], options["found"], not options["no_photos"], options["reset"])
 
         self.stdout.write(self.style.SUCCESS("Dados de demonstração criados/atualizados com sucesso."))
         self.stdout.write("Contas de demonstração (password: demo1234): maria@example.com, joao@example.com, ana@example.com, pedro@example.com")

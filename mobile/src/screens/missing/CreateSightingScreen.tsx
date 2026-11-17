@@ -1,7 +1,7 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useState } from "react";
-import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { sightingsApi } from "../../api/sightings.api";
@@ -10,6 +10,7 @@ import { DateTimeField } from "../../components/DateTimeField";
 import { Input } from "../../components/Input";
 import { MainStackParamList } from "../../navigation/types";
 import { theme } from "../../theme/theme";
+import { showAlert } from "../../utils/alert";
 
 type Props = NativeStackScreenProps<MainStackParamList, "CreateSighting">;
 
@@ -34,11 +35,11 @@ export function CreateSightingScreen({ route, navigation }: Props) {
         seen_at: seenAt.toISOString(),
         contact_phone: contactPhone.trim() || undefined,
       });
-      Alert.alert("Obrigado pelo seu olhar!", "A sua pista foi enviada à pessoa responsável pelo caso.", [
-        { text: "OK", onPress: () => navigation.goBack() },
-      ]);
+      showAlert("Obrigado pelo seu olhar!", "A sua pista foi enviada à pessoa responsável pelo caso.", () =>
+        navigation.goBack()
+      );
     } catch {
-      Alert.alert("Não foi possível enviar", "Tente novamente dentro de instantes.");
+      showAlert("Não foi possível enviar", "Tente novamente dentro de instantes.");
     } finally {
       setSubmitting(false);
     }

@@ -1,13 +1,14 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useState } from "react";
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button } from "../../components/Button";
 import { useAuth } from "../../hooks/useAuth";
 import { theme } from "../../theme/theme";
 import { AuthStackParamList } from "../../navigation/AuthNavigator";
+import { showAlert } from "../../utils/alert";
 
 type Props = NativeStackScreenProps<AuthStackParamList, "Login">;
 
@@ -24,7 +25,7 @@ export function LoginScreen({ navigation }: Props) {
     try {
       await login(email, password);
     } catch {
-      Alert.alert("Não foi possível iniciar sessão", "Verifique o email e a palavra-passe.");
+      showAlert("Não foi possível iniciar sessão", "Verifique o email e a palavra-passe.");
     } finally {
       setLoading(false);
     }
