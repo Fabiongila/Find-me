@@ -1,7 +1,7 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ImageBackground, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button } from "../../components/Button";
@@ -34,12 +34,17 @@ export function LoginScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <View style={styles.banner}>
+        <ImageBackground
+          source={require("../../../assets/angola-cover.png")}
+          style={styles.banner}
+          imageStyle={styles.bannerImage}
+          resizeMode="cover"
+        >
           <View style={styles.bannerBadge}>
             <MaterialIcons name="verified-user" size={16} color={theme.colors.secondary} />
             <Text style={styles.bannerBadgeText}>Plataforma Comunitária Segura de Angola</Text>
           </View>
-        </View>
+        </ImageBackground>
 
         <View style={styles.headingRow}>
           <MaterialIcons name="favorite" size={18} color={theme.colors.primary} />
@@ -131,13 +136,15 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: theme.colors.surface },
   container: { padding: theme.spacing.md, gap: theme.spacing.xs },
   banner: {
-    height: 96,
+    height: 180,
     borderRadius: theme.radius.lg,
     backgroundColor: theme.colors.surfaceContainer,
     marginBottom: theme.spacing.md,
     justifyContent: "flex-end",
     padding: theme.spacing.sm,
+    overflow: "hidden",
   },
+  bannerImage: { borderRadius: theme.radius.lg },
   bannerBadge: {
     flexDirection: "row",
     alignItems: "center",
