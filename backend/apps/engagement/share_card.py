@@ -53,7 +53,7 @@ class CaseSummary:
     when: str
     detail: str
     call_to_action: str
-    photo_path: str | None
+    photo_data: bytes | None
     initials: str
 
 
@@ -70,7 +70,7 @@ def get_case(case_type, case_id):
 
 def summarize(case_type, case):
     photo = case.photos.filter(is_primary=True).first() or case.photos.first()
-    photo_path = photo.image.path if photo and photo.image and Path(photo.image.path).exists() else None
+    photo_data = _read_photo(photo)
 
     if case_type == "missing":
         location = case.last_seen_location
@@ -90,7 +90,7 @@ def summarize(case_type, case):
             when=f"Desde {_date(case.disappeared_at)}" if active else f"Localizado a {_date(case.located_at or case.updated_at)}",
             detail=case.clothing_description or case.physical_description,
             call_to_action="Viu esta pessoa? Envie uma pista no Find-Me." if active else "Juntos reencontramos quem amamos.",
-            photo_path=photo_path,
+            photo_data=photo_data,
             initials=_initials(case.full_name),
         )
 
@@ -111,10 +111,21 @@ def summarize(case_type, case):
         when=f"Encontrado a {_date(case.found_at)}",
         detail=case.clothing_description,
         call_to_action="Reconhece esta pessoa? Contacte-nos no Find-Me." if active else "Juntos reencontramos quem amamos.",
-        photo_path=photo_path,
+        photo_data=photo_data,
         # Unidentified people have no real name, so show "?" rather than initials.
         initials=_initials(case.stated_name) if case.stated_name else "?",
     )
+
+
+def _read_photo(photo):
+    """Reads through the storage backend, so it works on local disk and on S3/B2."""
+    if not photo or not photo.image:
+        return None
+    try:
+        with photo.image.open("rb") as file:
+            return file.read()
+    except OSError:
+        return None
 
 
 def render_card(summary, card_format, share_url):
@@ -225,8 +236,8 @@ def _footer(draw, s, share_url, width, y, size, left=None):
 def _paste_photo(canvas, s, box, radius):
     left, top, right, bottom = box
     size = (right - left, bottom - top)
-    if s.photo_path:
-        with Image.open(s.photo_path) as source:
+    if s.photo_data:
+        with Image.open(io.BytesIO(s.photo_data)) as source:
             photo = ImageOps.fit(ImageOps.exif_transpose(source).convert("RGB"), size, Image.LANCZOS)
     else:
         photo = Image.new("RGB", size, SURFACE_LOW)
