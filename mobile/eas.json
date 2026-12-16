@@ -22,7 +22,7 @@
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://finde-me.onrender.com/api/v1"
+        "EXPO_PUBLIC_API_URL": "https://find-me-ao-api.onrender.com/api/v1"
       },
       "environment": "production"
     }
