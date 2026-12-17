@@ -5,20 +5,23 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/angola-cover.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#075985"
-    },
     "userInterfaceStyle": "light",
     "scheme": "findme",
     "plugins": [
-      "expo-secure-store",
-      "expo-location",
-      "expo-font",
-      "@react-native-community/datetimepicker",
-      "expo-status-bar"
+    [
+      "expo-splash-screen",
+      {
+        "image": "./assets/angola-cover.png",
+        "imageWidth": 300,
+        "resizeMode": "cover",
+        "backgroundColor": "#075985"
+      }
     ],
+    "expo-secure-store",
+    "expo-location",
+    "expo-font",
+    "@react-native-community/datetimepicker"
+  ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "ao.findme.app",

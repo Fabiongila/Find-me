@@ -1,0 +1,62 @@
+diff --git a/mobile/app.config.js b/mobile/app.config.js
+--- a/mobile/app.config.js
++++ b/mobile/app.config.js
+@@ -5,5 +5,6 @@ module.exports = ({ config }) => ({
+   plugins: [
+     ...config.plugins,
+     ["react-native-maps", { androidGoogleMapsApiKey: process.env.GOOGLE_MAPS_ANDROID_API_KEY }],
++    "./plugins/withWorkManagerStartupDisabled",
+   ],
+ });
+diff --git a/mobile/plugins/withWorkManagerStartupDisabled.js b/mobile/plugins/withWorkManagerStartupDisabled.js
+new file mode 100644
+--- /dev/null
++++ b/mobile/plugins/withWorkManagerStartupDisabled.js
+@@ -0,0 +1,49 @@
++const { AndroidConfig, withAndroidManifest } = require('@expo/config-plugins');
++
++module.exports = function withWorkManagerStartupDisabled(config) {
++  return withAndroidManifest(config, (config) => {
++    config.modResults.manifest.$ = {
++      ...config.modResults.manifest.$,
++      'xmlns:tools': 'http://schemas.android.com/tools',
++    };
++
++    const application = AndroidConfig.Manifest.getMainApplicationOrThrow(
++      config.modResults
++    );
++    const providerName = 'androidx.startup.InitializationProvider';
++    let provider = (application.provider || []).find(
++      (item) => item.$?.['android:name'] === providerName
++    );
++
++    if (!provider) {
++      provider = {
++        $: {
++          'android:name': providerName,
++          'android:authorities': '${applicationId}.androidx-startup',
++          'android:exported': 'false',
++          'tools:node': 'merge',
++        },
++      };
++      application.provider = [...(application.provider || []), provider];
++    } else {
++      provider.$['tools:node'] = 'merge';
++    }
++
++    const initializers = [
++      'androidx.work.WorkManagerInitializer',
++      'androidx.work.impl.WorkManagerInitializer',
++    ];
++    const metadata = provider['meta-data'] || [];
++
++    for (const name of initializers) {
++      if (!metadata.some((item) => item.$?.['android:name'] === name)) {
++        metadata.push({ $: { 'android:name': name, 'tools:node': 'remove' } });
++      }
++    }
++
++    provider['meta-data'] = metadata;
++    return config;
++  });
++};
